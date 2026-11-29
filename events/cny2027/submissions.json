@@ -1,1 +1,26 @@
-[]
+[
+  {
+    "id": "1795962804178-30117e",
+    "submitTime": "2026-11-29 14:33:24",
+    "fullName": "s",
+    "chineseName": "s",
+    "nickName": "s",
+    "gender": "Female",
+    "studentId": "2222222",
+    "email": "s@utp.edu.my",
+    "programme": "Foundation in Engineering & Science Stream",
+    "department": "HICOM",
+    "position": "dd",
+    "tshirtSize": "XL",
+    "foodPreference": [
+      "Vegetarian"
+    ],
+    "consent": "Agreed",
+    "deviceType": "Desktop",
+    "browser": "Chrome",
+    "operatingSystem": "Windows",
+    "language": "en,zh-CN;q=0.9,zh;q=0.8,id;q=0.7",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "ipAddress": ""
+  }
+]
