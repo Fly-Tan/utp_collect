@@ -1,4 +1,4 @@
-# UTP STLELAB · Multi-Event Form Platform
+# UTP · Multi-Event Form Platform
 
 A Vercel-ready platform where each event gets its **own shareable URL**, its **own questions and theme**, a **live public results page**, and an **auto-updating Excel file** — without any external database.
 
