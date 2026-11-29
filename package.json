@@ -1,9 +1,9 @@
 {
-  "name": "cny2027-response-form",
+  "name": "utp-stlelab-form-platform",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "CNY 2027 response collector with automatic Excel export, built for Vercel.",
+  "description": "Multi-event response collector with live results and dynamic Excel export for Vercel.",
   "scripts": {
     "dev": "vercel dev",
     "build:excel": "node scripts/build-sample-excel.js"

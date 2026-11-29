@@ -1,117 +1,126 @@
-# CNY 2027 Response Form
+# UTP STLELAB · Multi-Event Form Platform
 
-A self-contained response collector with **automatic Excel export**, designed to be deployed on **Vercel** with zero database setup.
+A Vercel-ready platform where each event gets its **own shareable URL**, its **own questions and theme**, a **live public results page**, and an **auto-updating Excel file** — without any external database.
 
 ```
-Public form  →  POST /api/submit  →  GitHub repo (data/submissions.json)
-                                   ↳  data/responses.xlsx (auto-regenerated)
-Admin page   →  GET  /api/submissions  (password protected)
-Download     →  GET  /api/export        →  .xlsx download
-```
+/                     event list
+/form.html?event=robotrack      public form for RobotTrack
+/results.html?event=robotrack   public live results table + Excel download
+/admin                password-protected dashboard
 
-Responses are stored **as a JSON file in your own private GitHub repository**. No external database, no monthly fee, no third-party service holding your attendees' data.
+GitHub repo (your "database"):
+  events/registry.json
+  events/<slug>/config.json        questions, theme, logo, privacy text
+  events/<slug>/submissions.json   all responses
+  events/<slug>/responses.xlsx     auto-generated workbook
+```
 
 ---
 
-## 1. Create your repository
+## 1. Push to GitHub
 
 ```bash
-# In this folder
-git init
-git add .
-git commit -m "Initial CNY 2027 form"
-git branch -M main
+cd /workspace
 git remote add origin https://github.com/<YOUR_USERNAME>/<YOUR_REPO>.git
 git push -u origin main
 ```
 
-> **Make the repository private.** It will contain names, student IDs, emails and phone numbers.
+**Make the repo private** — it stores names, student IDs, emails and phone numbers. Public visitors never touch GitHub directly; all reads/writes go through your Vercel functions.
 
 ---
 
-## 2. Create a GitHub access token
+## 2. GitHub token
 
-The server needs permission to write response files into your repo.
+GitHub → **Settings → Developer settings → Personal access tokens → Fine-grained tokens**:
 
-1. GitHub → **Settings** → **Developer settings** → **Personal access tokens** → **Fine-grained tokens**.
-2. **Generate new token**, name it `cny2027-form`, expiry as you prefer.
-3. **Repository access** → **Only select repositories** → pick your repo.
-4. **Permissions** → **Repository permissions** → **Contents: Read and write**.
-5. Generate and copy the token (`github_pat_...`).
+- Repository access: **only** your repo
+- Permissions → Repository permissions → **Contents: Read and write**
+- Copy the token (`github_pat_...`)
 
 ---
 
 ## 3. Deploy to Vercel
 
-1. Vercel → **Add New… → Project** → import your GitHub repo.
-2. Framework preset: **Other**. Build command: leave empty. Output directory: leave empty.
-3. Add these **Environment Variables** (Production + Preview):
+Import the repo into Vercel (framework preset: **Other**, no build command), then set:
 
-| Variable | Value | Notes |
-|---|---|---|
-| `GITHUB_TOKEN` | the token from step 2 | keep secret |
-| `GITHUB_REPO` | `YOUR_USERNAME/YOUR_REPO` | e.g. `alice/cny2027-form` |
-| `GITHUB_BRANCH` | `main` | optional, defaults to `main` |
-| `ADMIN_PASSWORD` | a strong password | needed to view/export responses |
-| `AUTO_EXPORT_XLSX` | `true` | optional, defaults to `true` |
-| `COLLECT_IP` | `false` | optional, set `true` only if you really need IPs |
-| `SUBMIT_CODE` | (leave unset) | optional, adds a shared code to submissions |
-
-4. Click **Deploy**.
-
----
-
-## 4. Use it
-
-| What | Where |
+| Variable | Value |
 |---|---|
-| Public form | `https://<your-project>.vercel.app/` |
-| Admin / view responses | `https://<your-project>.vercel.app/admin` |
-| Download Excel directly | `https://<your-project>.vercel.app/api/export` (needs Bearer token / admin password) |
+| `GITHUB_TOKEN` | token from step 2 |
+| `GITHUB_REPO` | `YOUR_USERNAME/YOUR_REPO` |
+| `GITHUB_BRANCH` | `main` |
+| `ADMIN_PASSWORD` | strong password for `/admin` |
+| `PUBLIC_RESULTS` | `true` (default) — public results + Excel link |
+| `AUTO_EXPORT_XLSX` | `true` (default) |
+| `COLLECT_IP` | `false` (default) |
 
-In the repo, two files are maintained automatically:
-
-- `data/submissions.json` — every response, newest first
-- `data/responses.xlsx` — formatted workbook with **Responses** and **Summary** sheets
-
-The Excel workbook includes a Summary sheet with counts by department, position, T-shirt size (handy for ordering), dietary preference, programme and affiliation.
+Deploy. Open `https://<your-project>.vercel.app/`.
 
 ---
 
-## 5. Run locally (optional)
+## 4. Create and manage events
+
+**You (admin):** open `/admin`, log in, then:
+
+- **+ New event** — type a title and slug (e.g. `robotrack`), choose a theme, optional logo URL. The event folder, default questions, empty submissions file and share links are created automatically.
+- **Edit form** — change title, description, theme, logo, privacy notice; add / edit / reorder / delete questions. Supported types: text, email, tel, select, radio, checkbox, consent.
+- **Preview ↗** — see exactly what respondents see.
+- **Results ↗** — live table, auto-refreshing every 20s, with a **Download Excel** button.
+
+**Me (WorkBuddy):** I can access this repo, so you can also just tell me "add a new event called HackNight with a dark background and this logo" — I'll add `events/hacknight/config.json`, update the registry, and commit the code.
+
+**Respondents:** open `/form.html?event=robotrack` (or click the event card on the home page). Share that URL anywhere.
+
+**Public results:** `/results.html?event=robotrack` — anyone with the link can view responses live and download the Excel (set `PUBLIC_RESULTS=false` to require the admin password instead).
+
+---
+
+## 5. Seed events
+
+| Event | URL slug | Theme | Default questions |
+|---|---|---|---|
+| RobotTrack | `robotrack` | dark tech (particles + reticle cursor) | your 8 requested fields + consent |
+| CNY 2027 | `cny2027` | CNY red & gold | original CNY fields |
+
+The dark tech theme is the default for new events. Each event can use `tech`, `cny` or `minimal`.
+
+---
+
+## 6. Question config format
+
+Each question in `config.json` supports:
+
+| Key | Meaning |
+|---|---|
+| `id` | field name in Excel (e.g. `studentId`) |
+| `label` | question shown to respondents |
+| `type` | `text`, `email`, `tel`, `select`, `radio`, `checkbox`, `consent` |
+| `required` | must be filled |
+| `pattern` | regex validation, e.g. `^\\d{7,15}$` |
+| `uppercase` | auto-uppercase input (used for Full Name) |
+| `prefix` | e.g. `+60` shown before a phone field |
+| `options` | `[["value","label"], ...]` for choices |
+| `consentText` | the exact consent sentence for a consent checkbox |
+| `other` | adds an "Others" free-text option |
+| `hint` | helper text under the input |
+
+Excel columns follow the question order automatically, and the Summary sheet counts every choice field.
+
+---
+
+## 7. Local preview
 
 ```bash
 npm install
-cp .env.example .env.local   # fill in the values
-npm run dev                  # requires Vercel CLI: npm i -g vercel
-```
-
-Without Vercel CLI you can still test the Excel generator alone:
-
-```bash
-npm run build:excel
+cp .env.example .env.local   # fill in
+npm run dev                  # Vercel CLI: npm i -g vercel
+npm run build:excel          # generate sample-robotrack.xlsx locally
 ```
 
 ---
 
-## 6. Customise the form
+## 8. Notes
 
-All questions live in **`lib/config.js`** → `QUESTIONS`. Edit labels, options, validation patterns or add a field there; the form, validation and Excel columns all follow that file.
-
-Supported field types: `text`, `email`, `tel`, `radio`, `checkbox`, `select`.
-
-- `required: true` — must be filled
-- `options: [[value, 中文], ...]` — choices
-- `pattern: "..."` — regex validation (e.g. student ID `^\\d{7,15}$`)
-- `other: true` — adds an "Others / 其他" free-text option
-- `controls: "position"` — makes another select depend on this answer
-
----
-
-## 7. Notes on privacy and limits
-
-- The form shows the same privacy notice as the original and only collects what you configure.
-- `ADMIN_PASSWORD` protects viewing/exporting; do not share it with respondents.
-- GitHub Content API commits have a rate limit. This is fine for an event-scale form (dozens to a few hundred responses). If you expect thousands, switch the storage layer in `lib/github-store.js` to a real database.
-- If two people submit at exactly the same moment, the store retries automatically on conflict.
-- To stop collecting responses, either remove the `GITHUB_TOKEN` variable or pause the project in Vercel.
+- GitHub Contents API commits have rate limits — fine for event-scale usage (dozens to a few hundred responses). For thousands, swap `lib/github-store.js` for a real database.
+- Concurrent submissions retry automatically on conflict.
+- To stop an event collecting responses, temporarily remove `GITHUB_TOKEN` from Vercel or pause the project.
+- If you send me a logo image, I can commit it into the event folder and set `logo` to `/events/<slug>/logo.png`.

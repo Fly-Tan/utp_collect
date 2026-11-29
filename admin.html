@@ -3,37 +3,120 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CNY 2027 · Admin</title>
-  <link rel="stylesheet" href="/styles.css" />
+  <title>Admin · UTP STLELAB Forms</title>
+  <link rel="stylesheet" href="/base.css" />
 </head>
-<body class="admin-body">
-  <div class="admin-wrap">
-    <div class="admin-head">
-      <h1>CNY 2027 · Responses</h1>
-      <div class="admin-actions" id="actions" hidden>
-        <button class="btn-secondary" id="refreshBtn">Refresh</button>
-        <button class="btn-primary" id="downloadBtn" style="width:auto">Download Excel ↓</button>
-        <button class="btn-secondary" id="logoutBtn">Log out</button>
-      </div>
-    </div>
+<body class="admin-body theme-tech">
+  <div class="shell">
+    <header class="topbar wrap">
+      <div class="brand"><a href="/">UTP STLELAB · Forms</a></div>
+      <nav class="links"><a href="/">View site</a></nav>
+    </header>
 
-    <div id="loginView" class="card login-card">
-      <p><strong>Admin access 管理员登录</strong></p>
-      <input type="password" id="pwd" placeholder="Admin password" />
-      <button class="btn-primary" id="loginBtn">Log in 登录</button>
-    </div>
-
-    <div id="dataView" hidden>
-      <p><span class="stat" id="count">0 responses</span></p>
-      <div class="table-scroll">
-        <table>
-          <thead id="thead"></thead>
-          <tbody id="tbody"></tbody>
-        </table>
+    <main class="wrap" style="flex:1;padding-bottom:40px">
+      <div id="loginView" class="card login-card">
+        <span class="eyebrow">Admin access</span>
+        <h2 style="margin:14px 0">Log in</h2>
+        <input type="password" id="pwd" placeholder="Admin password" />
+        <button class="btn btn-block" id="loginBtn" style="margin-top:12px">Log in →</button>
       </div>
-    </div>
+
+      <div id="appView" class="hidden">
+        <div class="admin-head">
+          <div>
+            <span class="eyebrow">Dashboard</span>
+            <h1 style="margin-top:10px">Events</h1>
+          </div>
+          <div class="admin-actions">
+            <button class="btn btn-ghost btn-sm" id="refreshBtn">↻ Refresh</button>
+            <button class="btn btn-sm" id="newBtn">+ New event</button>
+            <button class="btn btn-ghost btn-sm" id="logoutBtn">Log out</button>
+          </div>
+        </div>
+        <div id="listView"><div class="grid" id="eventList"></div></div>
+
+        <!-- Create event -->
+        <section id="createView" class="hidden" style="margin-top:34px">
+          <div class="divider"></div>
+          <h2>Create a new event</h2>
+          <div class="card" style="margin-top:14px">
+            <div class="editor-grid">
+              <label class="field"><span>Event title</span><input type="text" id="newTitle" placeholder="e.g. RobotTrack" /></label>
+              <label class="field"><span>URL slug</span><input type="text" id="newSlug" placeholder="robotrack" /></label>
+              <label class="field"><span>Description</span><input type="text" id="newDesc" placeholder="Short description" /></label>
+              <label class="field"><span>Theme</span><select id="newTheme"></select></label>
+              <label class="field"><span>Logo URL (optional)</span><input type="text" id="newLogo" placeholder="https://... or /logo.png" /></label>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-ghost" id="cancelNewBtn">Cancel</button>
+              <button class="btn" id="createBtn">Create event →</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Edit event -->
+        <section id="editorView" class="hidden" style="margin-top:34px">
+          <div class="divider"></div>
+          <div class="admin-head">
+            <div>
+              <span class="eyebrow">Editing</span>
+              <h2 id="editTitle" style="margin-top:8px">Event</h2>
+            </div>
+            <div class="admin-actions">
+              <a class="btn btn-ghost btn-sm" id="previewLink" target="_blank">Preview form ↗</a>
+              <a class="btn btn-ghost btn-sm" id="resultsLink" target="_blank">Results ↗</a>
+              <button class="btn btn-sm" id="saveConfigBtn">Save changes →</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Event details</h3>
+            <div class="editor-grid" style="margin-top:14px">
+              <label class="field"><span>Title</span><input type="text" id="cfgTitle" /></label>
+              <label class="field"><span>URL slug</span><input type="text" id="cfgSlug" disabled /></label>
+              <label class="field"><span>Theme</span><select id="cfgTheme"></select></label>
+              <label class="field"><span>Logo URL</span><input type="text" id="cfgLogo" /></label>
+              <label class="field" style="grid-column:1/-1"><span>Description</span><input type="text" id="cfgDesc" /></label>
+              <label class="field" style="grid-column:1/-1"><span>Privacy notice</span><textarea id="cfgPrivacy" rows="3"></textarea></label>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:16px">
+            <div class="admin-head" style="padding:0 0 12px">
+              <h3>Questions</h3>
+              <button class="btn btn-sm" id="addQBtn">+ Add question</button>
+            </div>
+            <div id="questionList"></div>
+          </div>
+
+          <!-- question editor -->
+          <div id="qEditor" class="card hidden" style="margin-top:16px">
+            <h3 id="qEditorTitle">Edit question</h3>
+            <div class="editor-grid" style="margin-top:14px">
+              <label class="field"><span>Field ID</span><input type="text" id="qId" /></label>
+              <label class="field"><span>Label</span><input type="text" id="qLabel" /></label>
+              <label class="field"><span>Type</span><select id="qType"></select></label>
+              <label class="field"><span>Placeholder</span><input type="text" id="qPlaceholder" /></label>
+              <label class="field"><span>Hint</span><input type="text" id="qHint" /></label>
+              <label class="field"><span>Validation regex</span><input type="text" id="qPattern" /></label>
+              <label class="field"><span>Prefix (e.g. +60)</span><input type="text" id="qPrefix" /></label>
+              <label class="field"><span>Consent text</span><input type="text" id="qConsent" /></label>
+              <label class="field" style="grid-column:1/-1"><span>Options — one per line, format: value | label</span><textarea id="qOptions" rows="4"></textarea></label>
+            </div>
+            <div class="editor-grid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin:6px 0 14px">
+              <label class="field"><input type="checkbox" id="qRequired" style="width:auto;min-height:auto" /> Required</label>
+              <label class="field"><input type="checkbox" id="qUppercase" style="width:auto;min-height:auto" /> Uppercase input</label>
+              <label class="field"><input type="checkbox" id="qOther" style="width:auto;min-height:auto" /> Allow "Others"</label>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-ghost" id="cancelQBtn">Cancel</button>
+              <button class="btn" id="saveQBtn">Save question →</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
   </div>
-  <div class="toast" id="toast" role="status"></div>
   <script type="module" src="/admin.js"></script>
 </body>
 </html>

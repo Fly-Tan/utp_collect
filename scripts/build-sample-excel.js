@@ -1,32 +1,27 @@
-// Generates a sample workbook so you can preview the Excel layout locally.
-// Uses fake data only — no real responses.
+// Generates a sample RobotTrack workbook so you can preview the Excel layout.
+// Fake data only — no real responses.
 import fs from "node:fs/promises";
 import { buildWorkbook } from "../lib/excel.js";
+import { DEFAULT_QUESTIONS } from "../lib/defaults.js";
 
+const config = { title: "RobotTrack", questions: DEFAULT_QUESTIONS };
 const sample = [
   {
-    fullName: "TAN WEI LING", chineseName: "陈慧玲", nickName: "Ling",
-    gender: "Female", studentId: "2101234", email: "ling@example.edu.my",
-    programme: "Bachelor of Computer Science (Hons)", yearOfStudy: "2", semester: "1",
-    contactNumber: "+60123456789", department: "Media & Promotion", position: "Head",
-    affiliation: ["Malaysia"], tshirtSize: "M", foodPreference: ["Vegetarian"],
-    privacyAgreed: true, submitTime: "2026-11-29 10:15:00",
-    deviceType: "Mobile", operatingSystem: "iOS", browser: "Safari",
-    language: "en-MY", timezone: "Asia/Kuala_Lumpur", ipAddress: "",
+    fullName: "MUHAMMAD ALI BIN ABU", studentId: "2101234",
+    utpEmail: "ali@utp.edu.my", contactNumber: "60123456789",
+    yearCourse: "First Year First Sem in EE", department: "Technical", position: "Member",
+    consent: "Agreed", submitTime: "2026-11-29 10:15:00",
+    deviceType: "Mobile", browser: "Safari", operatingSystem: "iOS",
   },
   {
-    fullName: "LIM JIA HAO", chineseName: "林家豪", nickName: "Hao",
-    gender: "Male", studentId: "2109876", email: "hao@example.edu.my",
-    programme: "Bachelor of Civil Engineering with Honours", yearOfStudy: "3", semester: "2",
-    contactNumber: "+60198765432", department: "Food & Beverage", position: "Member",
-    affiliation: ["China", "Malaysia"], tshirtSize: "L",
-    foodPreference: ["Seafood allergy", "Others: no pork"],
-    privacyAgreed: true, submitTime: "2026-11-29 11:02:00",
-    deviceType: "Desktop", operatingSystem: "Windows", browser: "Chrome",
-    language: "en-MY", timezone: "Asia/Kuala_Lumpur", ipAddress: "",
+    fullName: "TAN WEI LING", studentId: "2109876",
+    utpEmail: "weiling@utp.edu.my", contactNumber: "60198765432",
+    yearCourse: "Second Year Second Sem in CS", department: "Media & Promotion", position: "Head",
+    consent: "Agreed", submitTime: "2026-11-29 11:02:00",
+    deviceType: "Desktop", browser: "Chrome", operatingSystem: "Windows",
   },
 ];
 
-const buffer = await buildWorkbook(sample);
-await fs.writeFile("sample-responses.xlsx", Buffer.from(buffer));
-console.log("Wrote sample-responses.xlsx");
+const buffer = await buildWorkbook(sample, config);
+await fs.writeFile("sample-robotrack.xlsx", Buffer.from(buffer));
+console.log("Wrote sample-robotrack.xlsx");

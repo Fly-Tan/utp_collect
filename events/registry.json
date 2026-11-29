@@ -1,0 +1,18 @@
+{
+  "events": [
+    {
+      "slug": "robotrack",
+      "title": "RobotTrack",
+      "description": "UTP STLELAB Club · RobotTrack event registration",
+      "theme": "tech",
+      "logo": ""
+    },
+    {
+      "slug": "cny2027",
+      "title": "CNY 2027",
+      "description": "Chinese New Year 2027 celebration",
+      "theme": "cny",
+      "logo": ""
+    }
+  ]
+}
