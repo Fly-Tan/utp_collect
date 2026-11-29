@@ -18,7 +18,9 @@
       "uppercase": true,
       "other": false,
       "consentText": "",
-      "options": []
+      "options": [],
+      "controls": "",
+      "dynamic": ""
     },
     {
       "id": "studentId",
@@ -32,7 +34,9 @@
       "uppercase": false,
       "other": false,
       "consentText": "",
-      "options": []
+      "options": [],
+      "controls": "",
+      "dynamic": ""
     },
     {
       "id": "utpEmail",
@@ -46,7 +50,9 @@
       "uppercase": false,
       "other": false,
       "consentText": "",
-      "options": []
+      "options": [],
+      "controls": "",
+      "dynamic": ""
     },
     {
       "id": "contactNumber",
@@ -60,7 +66,9 @@
       "uppercase": false,
       "other": false,
       "consentText": "",
-      "options": []
+      "options": [],
+      "controls": "",
+      "dynamic": ""
     },
     {
       "id": "yearCourse",
@@ -74,7 +82,9 @@
       "uppercase": false,
       "other": false,
       "consentText": "",
-      "options": []
+      "options": [],
+      "controls": "",
+      "dynamic": ""
     },
     {
       "id": "department",
@@ -113,7 +123,9 @@
           "Finance",
           "Finance"
         ]
-      ]
+      ],
+      "controls": "",
+      "dynamic": ""
     },
     {
       "id": "position",
@@ -152,7 +164,9 @@
           "Member",
           "Member"
         ]
-      ]
+      ],
+      "controls": "",
+      "dynamic": ""
     },
     {
       "id": "consent",
@@ -166,11 +180,13 @@
       "uppercase": false,
       "other": false,
       "consentText": "All information collected will be used solely for the purposes of the UTP STLELAB Club and will not be shared with any third parties.",
-      "options": []
+      "options": [],
+      "controls": "",
+      "dynamic": ""
     }
   ],
   "createdAt": "2026-11-29T00:00:00.000Z",
-  "active": true,
+  "active": false,
   "thankYouMessage": "Your information has been recorded. Thank you!",
   "closedMessage": "This form is not accepting responses right now."
 }
