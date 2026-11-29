@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "id": "1795961195066-3pvaf1",
+    "submitTime": "2026-11-29 14:06:35",
+    "fullName": "SS",
+    "studentId": "111111111",
+    "utpEmail": "ss@utp.edu.my",
+    "contactNumber": "+60115559874",
+    "yearCourse": "ss",
+    "department": "Media & Promotion",
+    "position": "Treasurer",
+    "consent": "Agreed",
+    "deviceType": "Desktop",
+    "browser": "Chrome",
+    "operatingSystem": "Windows",
+    "language": "en,zh-CN;q=0.9,zh;q=0.8,id;q=0.7",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "ipAddress": ""
+  }
+]
