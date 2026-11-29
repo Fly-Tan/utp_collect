@@ -28,15 +28,16 @@
       "type": "text",
       "required": true,
       "placeholder": "e.g. 2101234",
-      "hint": "7–15 digits",
-      "pattern": "^\\d{7,15}$",
+      "hint": "Numbers only",
+      "pattern": "^\\d+$",
       "prefix": "",
       "uppercase": false,
       "other": false,
       "consentText": "",
       "options": [],
       "controls": "",
-      "dynamic": ""
+      "dynamic": "",
+      "numericOnly": true
     },
     {
       "id": "utpEmail",

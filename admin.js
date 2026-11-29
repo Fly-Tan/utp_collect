@@ -126,7 +126,7 @@ function openQuestion(i) {
   const q = i >= 0 ? current.questions[i] : {
     id: `q${current.questions.length + 1}`, label: "New question", type: "text", required: false,
     placeholder: "", hint: "", pattern: "", prefix: "", consentText: "", options: [],
-    uppercase: false, other: false,
+    uppercase: false, numericOnly: false, other: false,
   };
   $("qEditorTitle").textContent = i >= 0 ? `Edit: ${q.label}` : "New question";
   $("qId").value = q.id || "";
@@ -140,6 +140,7 @@ function openQuestion(i) {
   $("qOptions").value = (q.options || []).map((o) => Array.isArray(o) ? `${o[0]} | ${o[1]}` : o).join("\n");
   $("qRequired").checked = !!q.required;
   $("qUppercase").checked = !!q.uppercase;
+  $("qNumeric").checked = !!q.numericOnly;
   $("qOther").checked = !!q.other;
   $("qEditor").classList.remove("hidden");
   $("qEditor").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -157,6 +158,7 @@ function saveQuestion() {
     prefix: $("qPrefix").value.trim(),
     consentText: $("qConsent").value.trim(),
     uppercase: $("qUppercase").checked,
+    numericOnly: $("qNumeric").checked,
     other: $("qOther").checked,
     options: $("qOptions").value.split("\n").map((line) => line.trim()).filter(Boolean).map((line) => {
       const parts = line.split("|").map((s) => s.trim());

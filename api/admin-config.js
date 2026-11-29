@@ -46,6 +46,7 @@ export default async function handler(req, res) {
         pattern: String(q.pattern || ""),
         prefix: String(q.prefix || ""),
         uppercase: !!q.uppercase,
+        numericOnly: !!q.numericOnly,
         other: !!q.other,
         consentText: String(q.consentText || ""),
         options: Array.isArray(q.options)

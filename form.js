@@ -83,9 +83,10 @@ function renderQuestion() {
 
   if (["text", "email", "tel"].includes(q.type)) {
     const prefix = q.prefix ? `<div class="input-prefix"><span>${esc(q.prefix)}</span>` : "";
+    const numeric = q.numericOnly ? ` inputmode="numeric" pattern="[0-9]*"` : "";
     input = `${prefix}<input type="${q.type === "text" ? "text" : q.type}" id="ans-${q.id}"
       value="${esc(Array.isArray(current) ? "" : (current || ""))}"
-      placeholder="${esc(q.placeholder || "")}" autocomplete="off" />${q.prefix ? "</div>" : ""}`;
+      placeholder="${esc(q.placeholder || "")}" autocomplete="off"${numeric} />${q.prefix ? "</div>" : ""}`;
   } else if (q.type === "select") {
     input = `<select id="ans-${q.id}"><option value="">— Select —</option>
       ${optionsFor(q).map(([v, label]) => `<option value="${esc(v)}" ${current === v ? "selected" : ""}>${esc(label)}</option>`).join("")}
@@ -138,6 +139,7 @@ function validateCurrent() {
   } else {
     const el = $(`ans-${q.id}`);
     v = el ? el.value.trim() : (v || "");
+    if (q.numericOnly && v && !/^\d+$/.test(String(v))) return { ok: false, msg: `${q.label} must contain numbers only` };
     if (q.uppercase) v = v.toUpperCase();
     if (q.prefix && v && !v.startsWith(q.prefix)) v = q.prefix + v;
   }
@@ -237,7 +239,8 @@ function bind() {
   document.querySelectorAll('input[id^="ans-"]').forEach((el) => {
     el.addEventListener("input", () => {
       const q = QUESTIONS.find((x) => x.id === el.id.slice(4));
-      if (q?.uppercase) el.value = el.value.toUpperCase();
+      if (q?.numericOnly) el.value = el.value.replace(/\D/g, "");
+      else if (q?.uppercase) el.value = el.value.toUpperCase();
     });
   });
 }

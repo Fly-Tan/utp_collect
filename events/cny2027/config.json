@@ -63,10 +63,12 @@
       "label": "Student ID *",
       "type": "text",
       "required": true,
-      "placeholder": "7–15 digits",
-      "pattern": "^\\d{7,15}$",
+      "placeholder": "e.g. 2101234",
+      "pattern": "^\\d+$",
       "uppercase": false,
-      "options": []
+      "options": [],
+      "numericOnly": true,
+      "hint": "Numbers only"
     },
     {
       "id": "email",

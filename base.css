@@ -150,14 +150,14 @@ label.field > span:first-child { display: block; margin-bottom: 7px; }
 .opt {
   display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px;
   border: 1px solid var(--border); border-radius: 12px;
-  background: var(--input-bg); cursor: pointer; transition: border-color .15s, background .15s;
+  background: var(--input-bg); color: var(--option-text, var(--text)); cursor: pointer; transition: border-color .15s, background .15s;
 }
 .opt:hover { border-color: var(--accent); }
 .opt.selected { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
 .opt input { width: 18px; height: 18px; accent-color: var(--accent); flex-shrink: 0; margin-top: 3px; }
 .input-prefix { display: flex; align-items: center; gap: 9px; }
 .input-prefix span { font-weight: 800; color: var(--accent); font-size: 18px; }
-.consent-box { display: flex; gap: 12px; align-items: flex-start; padding: 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--input-bg); cursor: pointer; }
+.consent-box { display: flex; gap: 12px; align-items: flex-start; padding: 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--input-bg); color: var(--option-text, var(--text)); cursor: pointer; }
 .consent-box input { width: 20px; height: 20px; accent-color: var(--accent); flex-shrink: 0; margin-top: 3px; }
 .review-list { max-height: 48vh; overflow-y: auto; }
 .review-item { padding: 10px 0; border-bottom: 1px dashed var(--border); }
