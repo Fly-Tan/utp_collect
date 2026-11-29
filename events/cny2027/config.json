@@ -233,5 +233,8 @@
       "consentText": "I confirm the details above are accurate and agree to the privacy notice."
     }
   ],
-  "createdAt": "2026-11-29T00:00:00.000Z"
+  "createdAt": "2026-11-29T00:00:00.000Z",
+  "active": true,
+  "thankYouMessage": "Your information has been recorded. Thank you!",
+  "closedMessage": "This form is not accepting responses right now."
 }

@@ -1,5 +1,5 @@
 // Dynamic event form — questions come from the event's config.json.
-import { esc, toast, applyTheme, eventSlugFromUrl, resultsUrl } from "./ui.js";
+import { esc, toast, applyTheme, eventSlugFromUrl } from "./ui.js";
 
 const $ = (id) => document.getElementById(id);
 const page = $("page");
@@ -15,6 +15,19 @@ function render(html) {
   page.innerHTML = html;
   window.scrollTo({ top: 0, behavior: "instant" });
   progress(); bind();
+}
+
+function renderClosed() {
+  render(`
+    <div class="spacer"></div>
+    <div class="center">
+      ${CFG.logo ? `<img class="logo-img" src="${esc(CFG.logo)}" alt="logo" />` : ""}
+      <span class="eyebrow">${esc(CFG.title)}</span>
+      <h1 style="margin:14px 0 10px">Form closed</h1>
+      <p>${esc(CFG.closedMessage || "This form is not accepting responses right now.")}</p>
+    </div>
+    <div class="spacer"></div>
+  `);
 }
 
 function renderIntro() {
@@ -163,8 +176,7 @@ function renderDone() {
         <path d="M22 37 L32 47 L51 27" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
       <h1>Thank you!</h1>
-      <p>Your information has been recorded.</p>
-      <a class="btn btn-ghost" href="${esc(resultsUrl(CFG.slug))}" style="margin-top:16px">View results ↗</a>
+      <p>${esc(CFG.thankYouMessage || "Your information has been recorded. Thank you!")}</p>
     </div>
     <div class="spacer"></div>
   `);
@@ -244,8 +256,8 @@ function bind() {
     if (new URLSearchParams(location.search).get("preview") === "1") {
       $("banner").innerHTML = `<div class="preview-banner">Preview mode · answers are still saved</div>`;
     }
-    $("resultsLink").href = resultsUrl(CFG.slug);
-    renderIntro();
+    if (CFG.active === false) renderClosed();
+    else renderIntro();
   } catch (err) {
     page.innerHTML = `<div class="card"><h2>Unable to load form</h2><p>${esc(err.message)}</p><a class="btn btn-ghost" href="/">Back to events</a></div>`;
   }

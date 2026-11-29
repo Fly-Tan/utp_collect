@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin · UTP STLELAB Forms</title>
+  <title>Admin · Event Forms</title>
   <link rel="stylesheet" href="/base.css" />
 </head>
 <body class="admin-body theme-tech">
   <div class="shell">
     <header class="topbar wrap">
-      <div class="brand"><a href="/">UTP STLELAB · Forms</a></div>
+      <div class="brand"><a href="/">Event Forms</a></div>
       <nav class="links"><a href="/">View site</a></nav>
     </header>
 
@@ -78,6 +78,19 @@
               <label class="field"><span>Logo URL</span><input type="text" id="cfgLogo" /></label>
               <label class="field" style="grid-column:1/-1"><span>Description</span><input type="text" id="cfgDesc" /></label>
               <label class="field" style="grid-column:1/-1"><span>Privacy notice</span><textarea id="cfgPrivacy" rows="3"></textarea></label>
+              <label class="field" style="grid-column:1/-1"><span>Thank-you message (shown after submit)</span><textarea id="cfgThanks" rows="2"></textarea></label>
+              <label class="field" style="grid-column:1/-1"><span>Closed message (shown when form is off)</span><textarea id="cfgClosed" rows="2"></textarea></label>
+            </div>
+            <div class="editor-grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-top:10px">
+              <label class="field"><input type="checkbox" id="cfgActive" style="width:auto;min-height:auto" /> Form active (accepting responses)</label>
+            </div>
+            <div class="card" style="margin-top:12px;background:var(--input-bg)">
+              <span class="eyebrow">Share this form</span>
+              <p class="faint" style="font-size:12px;margin:8px 0 6px">Only works while the form is active. Share this direct link with participants.</p>
+              <div class="row">
+                <input type="text" id="formLink" readonly style="flex:1;min-width:200px" />
+                <button class="btn btn-sm" id="copyFormLink">Copy</button>
+              </div>
             </div>
           </div>
 

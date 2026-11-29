@@ -17,7 +17,7 @@ export default async function handler(req, res) {
       const withCounts = [];
       for (const e of events) {
         const cfg = await getEventConfig(e.slug).catch(() => null);
-        withCounts.push({ ...e, questionCount: cfg && cfg.questions ? cfg.questions.length : 0 });
+        withCounts.push({ ...e, active: cfg ? cfg.active !== false : true, questionCount: cfg && cfg.questions ? cfg.questions.length : 0 });
       }
       return res.status(200).json({ ok: true, events: withCounts, themes: THEMES });
     }

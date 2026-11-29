@@ -1,7 +1,7 @@
 {
   "slug": "robotrack",
   "title": "RobotTrack",
-  "description": "UTP STLELAB Club · RobotTrack event registration",
+  "description": "RobotTrack event registration",
   "theme": "tech",
   "logo": "",
   "privacyNotice": "All information collected will be used solely for the purposes of the UTP STLELAB Club and will not be shared with any third parties.",
@@ -89,12 +89,30 @@
       "other": false,
       "consentText": "",
       "options": [
-        ["Executive", "Executive"],
-        ["Technical", "Technical"],
-        ["Media & Promotion", "Media & Promotion"],
-        ["Logistics", "Logistics"],
-        ["Secretariat", "Secretariat"],
-        ["Finance", "Finance"]
+        [
+          "Executive",
+          "Executive"
+        ],
+        [
+          "Technical",
+          "Technical"
+        ],
+        [
+          "Media & Promotion",
+          "Media & Promotion"
+        ],
+        [
+          "Logistics",
+          "Logistics"
+        ],
+        [
+          "Secretariat",
+          "Secretariat"
+        ],
+        [
+          "Finance",
+          "Finance"
+        ]
       ]
     },
     {
@@ -110,12 +128,30 @@
       "other": false,
       "consentText": "",
       "options": [
-        ["Chairperson", "Chairperson"],
-        ["Vice Chairperson", "Vice Chairperson"],
-        ["Secretary", "Secretary"],
-        ["Treasurer", "Treasurer"],
-        ["Head", "Head"],
-        ["Member", "Member"]
+        [
+          "Chairperson",
+          "Chairperson"
+        ],
+        [
+          "Vice Chairperson",
+          "Vice Chairperson"
+        ],
+        [
+          "Secretary",
+          "Secretary"
+        ],
+        [
+          "Treasurer",
+          "Treasurer"
+        ],
+        [
+          "Head",
+          "Head"
+        ],
+        [
+          "Member",
+          "Member"
+        ]
       ]
     },
     {
@@ -133,5 +169,8 @@
       "options": []
     }
   ],
-  "createdAt": "2026-11-29T00:00:00.000Z"
+  "createdAt": "2026-11-29T00:00:00.000Z",
+  "active": true,
+  "thankYouMessage": "Your information has been recorded. Thank you!",
+  "closedMessage": "This form is not accepting responses right now."
 }

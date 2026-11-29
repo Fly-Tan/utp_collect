@@ -33,6 +33,9 @@ export default async function handler(req, res) {
       config.createdAt = existing.createdAt;
       config.title = String(config.title || existing.title).trim();
       config.theme = THEMES.some(([v]) => v === config.theme) ? config.theme : existing.theme;
+      config.active = config.active !== false;
+      config.thankYouMessage = String(config.thankYouMessage ?? existing.thankYouMessage ?? "Your information has been recorded. Thank you!");
+      config.closedMessage = String(config.closedMessage ?? existing.closedMessage ?? "This form is not accepting responses right now.");
       config.questions = config.questions.map((q, i) => ({
         id: String(q.id || `q${i + 1}`).trim().replace(/[^a-zA-Z0-9_]/g, "_"),
         label: String(q.label || q.id || `Question ${i + 1}`).trim(),

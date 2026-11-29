@@ -1,13 +1,33 @@
 import { esc, toast, applyTheme, eventSlugFromUrl } from "./ui.js";
 
 const slug = eventSlugFromUrl();
+const PWD_KEY = "utp_admin_pwd";
 let cols = [];
+
+function password() {
+  return sessionStorage.getItem(PWD_KEY) || "";
+}
+function authHeaders() {
+  const p = password();
+  return p ? { Authorization: `Bearer ${p}` } : {};
+}
+function showLogin() {
+  document.getElementById("resultsBody").classList.add("hidden");
+  const box = document.getElementById("loginBox");
+  box.classList.remove("hidden");
+}
+function showResults() {
+  document.getElementById("resultsBody").classList.remove("hidden");
+  document.getElementById("loginBox").classList.add("hidden");
+}
 
 async function load() {
   try {
-    const res = await fetch(`/api/results?event=${encodeURIComponent(slug)}`);
+    const res = await fetch(`/api/results?event=${encodeURIComponent(slug)}`, { headers: authHeaders() });
+    if (res.status === 401) { showLogin(); return; }
     const data = await res.json();
     if (!data.ok) throw new Error(data.message || "Could not load results");
+    showResults();
     document.title = `${data.title} · Results`;
     document.getElementById("title").textContent = data.title;
     document.getElementById("count").textContent = `${data.count} response${data.count === 1 ? "" : "s"}`;
@@ -28,8 +48,31 @@ async function load() {
 }
 
 document.getElementById("refreshBtn").addEventListener("click", load);
-document.getElementById("excelBtn").addEventListener("click", () => {
-  window.location.href = `/api/export?event=${encodeURIComponent(slug)}`;
+document.getElementById("loginBtn").addEventListener("click", () => {
+  const p = document.getElementById("pwd").value.trim();
+  if (!p) return toast("Enter the admin password");
+  sessionStorage.setItem(PWD_KEY, p);
+  document.getElementById("pwd").value = "";
+  load();
+});
+document.getElementById("pwd").addEventListener("keydown", (e) => { if (e.key === "Enter") document.getElementById("loginBtn").click(); });
+document.getElementById("excelBtn").addEventListener("click", async () => {
+  try {
+    const res = await fetch(`/api/export?event=${encodeURIComponent(slug)}`, { headers: authHeaders() });
+    if (!res.ok) {
+      const d = await res.json().catch(() => ({}));
+      if (res.status === 401) { showLogin(); return; }
+      throw new Error(d.message || `HTTP ${res.status}`);
+    }
+    const blob = await res.blob();
+    const cd = res.headers.get("content-disposition") || "";
+    const name = (cd.match(/filename="([^"]+)"/) || [])[1] || `${slug}-responses.xlsx`;
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  } catch (err) { toast(err.message); }
 });
 
 (async function init() {

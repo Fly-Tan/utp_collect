@@ -19,6 +19,9 @@ export default async function handler(req, res) {
   try {
     const config = await getEventConfig(slug);
     if (!config) return res.status(404).json({ ok: false, message: "Event not found" });
+    if (config.active === false) {
+      return res.status(403).json({ ok: false, message: config.closedMessage || "This form is not accepting responses right now." });
+    }
 
     const check = validateAnswers(config, body.answers || {});
     if (!check.ok) return res.status(400).json({ ok: false, message: check.errors.join(" · ") });

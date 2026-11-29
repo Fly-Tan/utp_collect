@@ -9,32 +9,40 @@
 <body>
   <div class="shell">
     <header class="topbar wrap">
-      <div class="brand"><a href="/">UTP STLELAB · Forms</a></div>
-      <nav class="links"><a href="/admin">Admin</a></nav>
+      <div class="brand"><a href="/admin">← Admin</a></div>
+      <nav class="links"><a href="/admin">Dashboard</a></nav>
     </header>
     <main class="wrap" style="flex:1">
-      <div class="results-head">
-        <div>
-          <span class="eyebrow">Live results</span>
-          <h1 id="title" style="margin-top:12px">…</h1>
-        </div>
-        <div class="admin-actions">
-          <span class="stat" id="count">0 responses</span>
-          <button class="btn btn-ghost btn-sm" id="refreshBtn">↻ Refresh</button>
-          <button class="btn btn-sm" id="excelBtn">Download Excel ↓</button>
-        </div>
+      <div id="loginBox" class="card login-card hidden">
+        <span class="eyebrow">Private results</span>
+        <h2 style="margin:14px 0">Admin access required</h2>
+        <p class="muted" style="font-size:13px;margin-bottom:14px">Responses are private. Enter the admin password to view them.</p>
+        <input type="password" id="pwd" placeholder="Admin password" />
+        <button class="btn btn-block" id="loginBtn" style="margin-top:12px">Unlock →</button>
       </div>
-      <div class="card" style="padding:12px">
-        <div class="table-scroll">
-          <table>
-            <thead id="thead"></thead>
-            <tbody id="tbody"></tbody>
-          </table>
+      <div id="resultsBody">
+        <div class="results-head">
+          <div>
+            <span class="eyebrow">Live results</span>
+            <h1 id="title" style="margin-top:12px">…</h1>
+          </div>
+          <div class="admin-actions">
+            <span class="stat" id="count">0 responses</span>
+            <button class="btn btn-ghost btn-sm" id="refreshBtn">↻ Refresh</button>
+            <button class="btn btn-sm" id="excelBtn">Download Excel ↓</button>
+          </div>
         </div>
+        <div class="card" style="padding:12px">
+          <div class="table-scroll">
+            <table>
+              <thead id="thead"></thead>
+              <tbody id="tbody"></tbody>
+            </table>
+          </div>
+        </div>
+        <p class="faint" id="updated" style="margin-top:10px;font-size:12px"></p>
       </div>
-      <p class="faint" id="updated" style="margin-top:10px;font-size:12px"></p>
     </main>
-    <footer class="footer">UTP STLELAB Club · Form platform</footer>
   </div>
   <script type="module" src="/results.js"></script>
 </body>

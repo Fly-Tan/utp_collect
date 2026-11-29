@@ -47,6 +47,7 @@ async function loadEvents() {
         <h3 style="margin:10px 0 6px">${esc(e.title)}</h3>
         <p class="muted" style="font-size:13px">${esc(e.description || "No description")}</p>
         <p class="faint mono" style="font-size:12px;margin-top:6px">/${esc(e.slug)} · ${e.questionCount} questions</p>
+        <p style="font-size:12px;margin-top:8px;font-weight:700;color:${e.active === false ? "#ff8a8a" : "#57d9a3"}">${e.active === false ? "● Form OFF" : "● Form ON"}</p>
         <div class="row">
           <button class="btn btn-sm" data-edit="${esc(e.slug)}">Edit form</button>
           <a class="btn btn-ghost btn-sm" href="${esc(formUrl(e.slug))}" target="_blank">Preview ↗</a>
@@ -77,6 +78,10 @@ async function openEditor(slug) {
     $("cfgLogo").value = current.logo || "";
     $("cfgDesc").value = current.description || "";
     $("cfgPrivacy").value = current.privacyNotice || "";
+    $("cfgThanks").value = current.thankYouMessage || "";
+    $("cfgClosed").value = current.closedMessage || "";
+    $("cfgActive").checked = current.active !== false;
+    $("formLink").value = `${location.origin}${formUrl(slug)}`;
     $("editTitle").textContent = current.title;
     $("previewLink").href = formUrl(slug) + "?preview=1";
     $("resultsLink").href = resultsUrl(slug);
@@ -172,6 +177,9 @@ async function saveConfig() {
     current.logo = $("cfgLogo").value.trim();
     current.description = $("cfgDesc").value.trim();
     current.privacyNotice = $("cfgPrivacy").value.trim();
+    current.thankYouMessage = $("cfgThanks").value.trim();
+    current.closedMessage = $("cfgClosed").value.trim();
+    current.active = $("cfgActive").checked;
     const res = await api(`/api/admin-config?event=${encodeURIComponent(current.slug)}`, {
       method: "POST", body: JSON.stringify({ config: current }),
     });
@@ -218,6 +226,11 @@ $("addQBtn").addEventListener("click", () => openQuestion(-1));
 $("cancelQBtn").addEventListener("click", () => $("qEditor").classList.add("hidden"));
 $("saveQBtn").addEventListener("click", saveQuestion);
 $("saveConfigBtn").addEventListener("click", saveConfig);
+$("copyFormLink").addEventListener("click", async () => {
+  const link = $("formLink").value;
+  try { await navigator.clipboard.writeText(link); toast("Link copied ✓"); }
+  catch { $("formLink").select(); document.execCommand("copy"); toast("Link copied ✓"); }
+});
 
 $("qType").innerHTML = [
   ["text", "Text"], ["email", "Email"], ["tel", "Phone"], ["select", "Dropdown"],
