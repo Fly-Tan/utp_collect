@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CNY 2027 · Admin</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="admin-body">
+  <div class="admin-wrap">
+    <div class="admin-head">
+      <h1>CNY 2027 · Responses</h1>
+      <div class="admin-actions" id="actions" hidden>
+        <button class="btn-secondary" id="refreshBtn">Refresh</button>
+        <button class="btn-primary" id="downloadBtn" style="width:auto">Download Excel ↓</button>
+        <button class="btn-secondary" id="logoutBtn">Log out</button>
+      </div>
+    </div>
+
+    <div id="loginView" class="card login-card">
+      <p><strong>Admin access 管理员登录</strong></p>
+      <input type="password" id="pwd" placeholder="Admin password" />
+      <button class="btn-primary" id="loginBtn">Log in 登录</button>
+    </div>
+
+    <div id="dataView" hidden>
+      <p><span class="stat" id="count">0 responses</span></p>
+      <div class="table-scroll">
+        <table>
+          <thead id="thead"></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script type="module" src="/admin.js"></script>
+</body>
+</html>
