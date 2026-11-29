@@ -6,18 +6,232 @@
   "logo": "",
   "privacyNotice": "The information collected in this form will be used solely for the preparation and organisation of CNY 2027. It will not be shared with any third party outside the committee.",
   "questions": [
-    { "id": "fullName", "label": "Full Name *", "type": "text", "required": true, "placeholder": "As per IC / passport", "pattern": "", "uppercase": false, "options": [] },
-    { "id": "chineseName", "label": "Chinese name", "type": "text", "required": false, "placeholder": "中文姓名", "pattern": "", "uppercase": false, "options": [] },
-    { "id": "nickName", "label": "Nick name", "type": "text", "required": false, "placeholder": "", "pattern": "", "uppercase": false, "options": [] },
-    { "id": "gender", "label": "Gender *", "type": "radio", "required": true, "pattern": "", "uppercase": false, "options": [["Male", "Male"], ["Female", "Female"], ["Other", "Other"]] },
-    { "id": "studentId", "label": "Student ID *", "type": "text", "required": true, "placeholder": "7–15 digits", "pattern": "^\\d{7,15}$", "uppercase": false, "options": [] },
-    { "id": "email", "label": "Email *", "type": "email", "required": true, "placeholder": "", "pattern": "", "uppercase": false, "options": [] },
-    { "id": "programme", "label": "Programme of study *", "type": "select", "required": true, "options": [["Foundation in Business Management & Computing Stream", "Foundation in Business Management & Computing Stream"], ["Foundation in Engineering & Science Stream", "Foundation in Engineering & Science Stream"], ["Bachelor of Computer Science (Hons)", "Bachelor of Computer Science (Hons)"], ["Bachelor of Information Technology (Hons)", "Bachelor of Information Technology (Hons)"], ["Other", "Other"]] },
-    { "id": "department", "label": "Department *", "type": "select", "required": true, "options": [["Supervisor", "主管"], ["HICOM", "高层"], ["Activities and Games", "活动游戏部"], ["Ceremony & Protocol", "司仪礼宾部"], ["Logistics", "后勤保障部"], ["Media & Promotion", "媒体宣传部"], ["Public Relations & Sponsorship", "公关外联部"], ["Decoration", "美陈装潢部"], ["Food & Beverage", "餐饮茶歇部"]] },
-    { "id": "position", "label": "Position *", "type": "text", "required": true, "placeholder": "e.g. Head, Member", "uppercase": false, "options": [] },
-    { "id": "tshirtSize", "label": "T-shirt Size *", "type": "radio", "required": true, "other": true, "options": [["XS", "XS"], ["S", "S"], ["M", "M"], ["L", "L"], ["XL", "XL"], ["XXL", "XXL"]] },
-    { "id": "foodPreference", "label": "Food allergies / dietary preference *", "type": "checkbox", "required": true, "other": true, "options": [["None", "None"], ["Vegetarian", "Vegetarian"], ["Vegan", "Vegan"], ["Seafood allergy", "Seafood allergy"], ["Nut allergy", "Nut allergy"], ["Halal only", "Halal only"]] },
-    { "id": "consent", "label": "Consent", "type": "consent", "required": true, "consentText": "I confirm the details above are accurate and agree to the privacy notice." }
+    {
+      "id": "fullName",
+      "label": "Full Name *",
+      "type": "text",
+      "required": true,
+      "placeholder": "As per IC / passport",
+      "pattern": "",
+      "uppercase": false,
+      "options": []
+    },
+    {
+      "id": "chineseName",
+      "label": "Chinese name",
+      "type": "text",
+      "required": false,
+      "placeholder": "Chinese name (optional)",
+      "pattern": "",
+      "uppercase": false,
+      "options": []
+    },
+    {
+      "id": "nickName",
+      "label": "Nick name",
+      "type": "text",
+      "required": false,
+      "placeholder": "",
+      "pattern": "",
+      "uppercase": false,
+      "options": []
+    },
+    {
+      "id": "gender",
+      "label": "Gender *",
+      "type": "radio",
+      "required": true,
+      "pattern": "",
+      "uppercase": false,
+      "options": [
+        [
+          "Male",
+          "Male"
+        ],
+        [
+          "Female",
+          "Female"
+        ],
+        [
+          "Other",
+          "Other"
+        ]
+      ]
+    },
+    {
+      "id": "studentId",
+      "label": "Student ID *",
+      "type": "text",
+      "required": true,
+      "placeholder": "7–15 digits",
+      "pattern": "^\\d{7,15}$",
+      "uppercase": false,
+      "options": []
+    },
+    {
+      "id": "email",
+      "label": "Email *",
+      "type": "email",
+      "required": true,
+      "placeholder": "",
+      "pattern": "",
+      "uppercase": false,
+      "options": []
+    },
+    {
+      "id": "programme",
+      "label": "Programme of study *",
+      "type": "select",
+      "required": true,
+      "options": [
+        [
+          "Foundation in Business Management & Computing Stream",
+          "Foundation in Business Management & Computing Stream"
+        ],
+        [
+          "Foundation in Engineering & Science Stream",
+          "Foundation in Engineering & Science Stream"
+        ],
+        [
+          "Bachelor of Computer Science (Hons)",
+          "Bachelor of Computer Science (Hons)"
+        ],
+        [
+          "Bachelor of Information Technology (Hons)",
+          "Bachelor of Information Technology (Hons)"
+        ],
+        [
+          "Other",
+          "Other"
+        ]
+      ]
+    },
+    {
+      "id": "department",
+      "label": "Department *",
+      "type": "select",
+      "required": true,
+      "options": [
+        [
+          "Supervisor",
+          "Supervisor"
+        ],
+        [
+          "HICOM",
+          "HICOM"
+        ],
+        [
+          "Activities and Games",
+          "Activities and Games"
+        ],
+        [
+          "Ceremony & Protocol",
+          "Ceremony & Protocol"
+        ],
+        [
+          "Logistics",
+          "Logistics"
+        ],
+        [
+          "Media & Promotion",
+          "Media & Promotion"
+        ],
+        [
+          "Public Relations & Sponsorship",
+          "Public Relations & Sponsorship"
+        ],
+        [
+          "Decoration",
+          "Decoration"
+        ],
+        [
+          "Food & Beverage",
+          "Food & Beverage"
+        ]
+      ]
+    },
+    {
+      "id": "position",
+      "label": "Position *",
+      "type": "text",
+      "required": true,
+      "placeholder": "e.g. Head, Member",
+      "uppercase": false,
+      "options": []
+    },
+    {
+      "id": "tshirtSize",
+      "label": "T-shirt Size *",
+      "type": "radio",
+      "required": true,
+      "other": true,
+      "options": [
+        [
+          "XS",
+          "XS"
+        ],
+        [
+          "S",
+          "S"
+        ],
+        [
+          "M",
+          "M"
+        ],
+        [
+          "L",
+          "L"
+        ],
+        [
+          "XL",
+          "XL"
+        ],
+        [
+          "XXL",
+          "XXL"
+        ]
+      ]
+    },
+    {
+      "id": "foodPreference",
+      "label": "Food allergies / dietary preference *",
+      "type": "checkbox",
+      "required": true,
+      "other": true,
+      "options": [
+        [
+          "None",
+          "None"
+        ],
+        [
+          "Vegetarian",
+          "Vegetarian"
+        ],
+        [
+          "Vegan",
+          "Vegan"
+        ],
+        [
+          "Seafood allergy",
+          "Seafood allergy"
+        ],
+        [
+          "Nut allergy",
+          "Nut allergy"
+        ],
+        [
+          "Halal only",
+          "Halal only"
+        ]
+      ]
+    },
+    {
+      "id": "consent",
+      "label": "Consent",
+      "type": "consent",
+      "required": true,
+      "consentText": "I confirm the details above are accurate and agree to the privacy notice."
+    }
   ],
   "createdAt": "2026-11-29T00:00:00.000Z"
 }
